@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+
+  <meta name="author" content="Manish Sainani">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bear Ninja Hunter — Part 3</title>
+  <style>
+    :root { --border:#e3e6ee; --ink:#1b2538; --bg1:#f7f9fc; --bg2:#eef2f8; }
+    html,body { height:100%; }
+    body { margin:24px; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+           color:var(--ink); background: linear-gradient(var(--bg1), var(--bg2)); }
+    h1 { margin:0 0 8px; font-size:20px; }
+    p.muted { margin:0 0 10px; color:#5a6678; font-size:14px; }
+    .panel { margin-top:14px; padding:14px; max-width:480px; border:1px solid var(--border);
+             border-radius:12px; background:#f8fbff; }
+    .panel p { margin:0 0 8px; }
+  </style>
+</head>
+<body>
+  <h1>Bear Ninja Hunter — Part 3</h1>
+  <p class="muted">Final round results will appear here after you choose “No”. Open DevTools Console to see the second output.</p>
+  <div id="results" class="panel"><em>Waiting for game…</em></div>
+
+  <script>
+
+    const CHOICES = ['bear', 'ninja', 'hunter'];  
+
+    let playerName = '';        
+    let playerChoice = '';    
+    let playerNorm = '';           
+    let computerIndex = 0;         
+    let computerChoice = '';      
+    let outcome = '';              
+    let askAgain = '';            
+    let keepPlaying = false;       
+
+    let lastLine1 = '', lastLine2 = '', lastLine3 = '';
+
+
+    playerName = prompt("Welcome to Bear Hunter Ninja! Please enter your name to get started:");
+    if (playerName === null) {
+      alert("Game Canceled\nPlease Press F5 to Play Again.");
+    } else {
+      playerName = playerName.trim();
+      if (playerName.length === 0) {
+        alert("Invalid Entry\nPlease Press F5 to Play Again.");
+      } else {
+        alert("Hi " + playerName + " Let's Play!!");
+
+        keepPlaying = true;
+        do {
+          playerChoice = prompt("Who are you, Bear, Ninja, or Hunter?");
+          if (playerChoice === null) {
+            alert("Game Canceled\nPlease Press F5 to Play Again.");
+            break; 
+          }
+          playerNorm = playerChoice.trim().toLowerCase(); 
+
+          let valid = false;
+          for (let i = 0; i < CHOICES.length; i++) {
+            if (playerNorm === CHOICES[i]) { valid = true; break; }
+          }
+          if (!valid) {
+            alert("Invalid Entry\nPlease Press F5 to Play Again.");
+            break; 
+          }
+
+          computerIndex = Math.floor(Math.random() * CHOICES.length);
+
+          for (let j = 0; j < CHOICES.length; j++) {
+            if (j === computerIndex) { computerChoice = CHOICES[j]; break; }
+          }
+
+          switch (playerNorm) {
+            case 'bear':
+              if (computerChoice === 'bear') outcome = "Tie!!";
+              else if (computerChoice === 'ninja') outcome = "You Win!!";      
+              else outcome = "Computer Wins!!";                                 
+              break;
+            case 'ninja':
+              if (computerChoice === 'bear') outcome = "Computer Wins!!";       
+              else if (computerChoice === 'ninja') outcome = "Tie!!";
+              else outcome = "You Win!!";                                       
+              break;
+            case 'hunter':
+              if (computerChoice === 'bear') outcome = "You Win!!";            
+              else if (computerChoice === 'ninja') outcome = "Computer Wins!!"; 
+              else outcome = "Tie!!";
+              break;
+          }
+          lastLine1 = playerName + ", you picked " + playerNorm + "!";
+          lastLine2 = "The Computer picked " + computerChoice + "!";
+          lastLine3 = outcome;
+
+        
+          askAgain = prompt(
+            lastLine1 + "\n" + lastLine2 + "\n" + lastLine3 + "\n\n" +
+            playerName + ", would you like to play again, Yes or No?"
+          );
+          if (askAgain === null) {
+            alert("Game Canceled\nPlease Press F5 to Play Again.");
+            break;
+          }
+          askAgain = askAgain.trim().toLowerCase();
+          keepPlaying = (askAgain === 'yes');
+
+        } while (keepPlaying);
+
+        if (lastLine1 && lastLine2 && lastLine3) {
+          let playerTitle = playerNorm.charAt(0).toUpperCase() + playerNorm.slice(1);
+          let compTitle   = computerChoice.charAt(0).toUpperCase() + computerChoice.slice(1);
+
+          document.getElementById("results").innerHTML =
+            "<p>" + playerName + " you chose " + playerTitle + "!</p>" +
+            "<p>The computer chose " + compTitle + "!</p>" +
+            "<p><strong>" + outcome + "</strong></p>";
+
+          console.log(playerName + " you chose " + playerTitle + "!");
+          console.log("");
+          console.log("The computer chose " + compTitle + "!");
+          console.log("");
+          console.log(outcome);
+        }
+      }
+    }
+  </script>
+</body>
+</html>
